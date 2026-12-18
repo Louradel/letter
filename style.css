@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+:root { --rose:#bd647b; --deep:#603746; --ink:#49353b; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; min-height:100vh; color:var(--ink);
+  background:radial-gradient(circle at 10% 10%,#ffe5eb 0,transparent 28%),
+             radial-gradient(circle at 90% 85%,#f9dce4 0,transparent 30%),#fff8f5;
+  font-family:"DM Sans",sans-serif;
+}
+.page { width:min(900px,94%); margin:0 auto; padding:clamp(22px,5vw,60px) 0; }
+.intro { min-height:100svh; display:flex; align-items:center; justify-content:center; text-align:center; }
+.envelope-button { border:0; background:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:20px; color:var(--deep); padding:20px; }
+.envelope { width:min(220px,62vw); aspect-ratio:220/145; display:block; position:relative; background:#e9aebb; border-radius:8px; box-shadow:0 18px 35px #9c58632b; transition:transform .25s; }
+.envelope-button:hover .envelope { transform:translateY(-7px); }
+.envelope:before,.envelope:after { content:""; position:absolute; bottom:0; width:0; height:0; border-style:solid; z-index:2; }
+.envelope:before { left:0; border-width: min(72px,20vw) min(110px,31vw) 0; border-color:#f4c8d1 transparent transparent; }
+.envelope:after { right:0; border-width:min(72px,20vw) min(110px,31vw) 0; border-color:#e8aebb transparent transparent; }
+.flap { position:absolute; top:0; left:0; width:0; height:0; border-left:min(110px,31vw) solid transparent; border-right:min(110px,31vw) solid transparent; border-top:min(82px,23vw) solid #d98fa1; transform-origin:top; transition:transform .5s; z-index:3; }
+.letter-preview { position:absolute; background:#fffaf7; width:81%; height:77%; left:9.5%; top:9%; padding:clamp(9px,3vw,18px); line-height:1.7; font-family:"Playfair Display",serif; z-index:1; font-size:clamp(.8rem,3vw,1rem); }
+.heart-seal { position:absolute; z-index:4; top:43%; left:44%; color:#fff6f7; font-size:clamp(20px,6vw,27px); text-shadow:0 2px 5px #9c586366; }
+.open-hint { font-size:.88rem; color:#96727c; }
+.hidden { display:none !important; }
+.letter { background:rgba(255,252,249,.96); border:1px solid #f1dce0; border-radius:22px; padding:clamp(18px,5vw,54px); box-shadow:0 18px 60px #8d526018; animation:appear .7s ease both; }
+@keyframes appear { from {opacity:0;transform:translateY(18px)} to {opacity:1;transform:translateY(0)} }
+.letter-top { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; border-bottom:1px solid #f0dfe2; padding-bottom:20px; }
+.eyebrow { color:var(--rose); letter-spacing:2.5px; font-size:.68rem; font-weight:700; }
+h1 { font-family:"Playfair Display",serif; color:var(--deep); font-size:clamp(1.7rem,5vw,2.8rem); font-weight:600; margin:7px 0 0; line-height:1.25; }
+h1 span { color:#d47d94; }
+.language-toggle,.back-button { border:1px solid #d99aaa; background:#fff5f6; color:#965267; border-radius:30px; padding:11px 17px; font:600 .82rem "DM Sans",sans-serif; cursor:pointer; }
+.language-toggle:hover,.back-button:hover { background:#f9e1e6; }
+.couple-photo { margin:clamp(22px,5vw,38px) auto; max-width:560px; }
+.couple-photo img { display:block; width:100%; height:auto; max-height:620px; object-fit:contain; border-radius:16px; box-shadow:0 10px 30px #76445020; }
+.message { font-size:1rem; line-height:1.95; color:#57434a; overflow-wrap:anywhere; text-align: justify; }
+.message p { margin:0 0 19px; white-space:pre-line; }
+.message .greeting { font-family:"Playfair Display",serif; color:#9d5268; font-size:1.18rem; font-weight:600; }
+.signoff { text-align:center; padding:25px 0 15px; border-top:1px solid #f0dfe2; margin-top:30px; }
+.signoff-heart { color:#d47d94; font-size:1.7rem; margin:0 0 8px; }
+.signoff-label { letter-spacing:2px; font-size:.7rem; color:#a16d7b; }
+.signature { font-family:"Playfair Display",serif; font-size:clamp(1.5rem,5vw,1.8rem); color:#794658; margin:5px; }
+.signoff-last { color:#a16d7b; }
+.back-button { display:block; margin:20px auto 0; }
+@media(max-width:600px) {
+  .page { width:94%; padding:14px 0 25px; }
+  .letter { border-radius:15px; padding:18px 15px; }
+  .letter-top { align-items:flex-start; }
+  .language-toggle { padding:10px 13px; }
+  .message { font-size:.94rem; line-height:1.85; }
+  .couple-photo img { border-radius:12px; }
+}
+@media(min-width:601px) and (max-width:900px) {
+  .page { width:92%; }
+  .letter { padding:32px; }
+}

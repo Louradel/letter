@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff4f6">
+  <title>A Letter for Laung ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="intro" id="intro">
+      <button class="envelope-button" id="openLetter" aria-label="Open your love letter">
+        <span class="envelope" aria-hidden="true">
+          <span class="letter-preview">For you,<br>my love ♡</span>
+          <span class="flap"></span>
+          <span class="heart-seal">♥</span>
+        </span>
+        <span class="open-hint">Ketuk amplop untuk membuka suratmu</span>
+      </button>
+    </section>
+
+    <section class="letter hidden" id="letter" aria-live="polite">
+      <div class="letter-top">
+        <div>
+          <p class="eyebrow">SURAT DARI CALON ISTRIMU</p>
+        </div>
+        <button class="language-toggle" id="languageToggle" type="button">Read in English</button>
+      </div>
+
+      <figure class="couple-photo">
+        <img src="laung-adel.jpg" alt="A photo of Louradel and Laung together">
+      </figure>
+
+      <article class="message" id="message"></article>
+
+      <div class="signoff">
+        <p class="signoff-heart">♥</p>
+        <p class="signoff-label" id="signoffLabel">DARI CALON ISTRIMU,</p>
+        <p class="signature">Louradel Valdeo</p>
+        <p class="signoff-last" id="signoffLast">Calon Ny. Harahap-mu ♡</p>
+      </div>
+      <button class="back-button" id="backToTop" type="button">↑ Back to the envelope</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
